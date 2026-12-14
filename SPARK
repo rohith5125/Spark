@@ -1,5 +1,5 @@
 ## What is Spark 
-Spark is an open source distributed data processing engine used to process large amounts of data quickly 
+Spark  is an open source distributed data processing engine used to process large amounts of data quickly 
 
 - Distributed Computing is the concept of distributing processing across multiple computers.
 - Apache Spark is a framework/engine that enables distributed data processing.
