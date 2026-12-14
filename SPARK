@@ -1,1 +1,25 @@
-What is Spark - Spark is an open source distributed data processing engine used to process large amounts of data quickly 
+## What is Spark 
+Spark is an open source distributed data processing engine used to process large amounts of data quickly 
+
+- Distributed Computing is the concept of distributing processing across multiple computers.
+- Apache Spark is a framework/engine that enables distributed data processing.
+
+
+Driver: Acts as the brain of the Spark application. It creates the Spark execution plan, coordinates executors, schedules tasks, and monitors their execution.
+
+Cluster Manager: Decides which application gets resources, how much CPU and memory it gets, and where executors can be launched.
+
+Worker Node: Has the actual CPU and memory resources.
+
+Executor: Runs on a Worker Node, uses the allocated CPU and memory, and executes tasks assigned by the Driver.
+
+
+Driver: The Driver is the main coordinating process of a Spark application. It creates and optimizes the execution plan, 
+converts the plan into stages and tasks, schedules tasks across executors, and monitors their execution.
+
+-> Driver creates the execution plan.
+-> Driver optimizes the execution plan (through Spark SQL's Catalyst Optimizer, when applicable).
+-> Driver determines the execution order based on dependencies (DAG).
+-> Driver schedules the tasks and assigns them to executors.
+
+##
