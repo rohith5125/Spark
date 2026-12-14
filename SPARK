@@ -5,16 +5,17 @@ Spark  is an open source distributed data processing engine used to process larg
 - Apache Spark is a framework/engine that enables distributed data processing.
 
 
-Driver: Acts as the brain of the Spark application. It creates the Spark execution plan, coordinates executors, schedules tasks, and monitors their execution.
+###Driver: Acts as the brain of the Spark application. It creates the Spark execution plan, coordinates executors, schedules tasks,
+          and monitors their execution.
 
-Cluster Manager: Decides which application gets resources, how much CPU and memory it gets, and where executors can be launched.
+###Cluster Manager: Decides which application gets resources, how much CPU and memory it gets, and where executors can be launched.
 
-Worker Node: Has the actual CPU and memory resources.
+###Worker Node: Has the actual CPU and memory resources.
 
-Executor: Runs on a Worker Node, uses the allocated CPU and memory, and executes tasks assigned by the Driver.
+###Executor: Runs on a Worker Node, uses the allocated CPU and memory, and executes tasks assigned by the Driver.
 
 
-Driver: The Driver is the main coordinating process of a Spark application. It creates and optimizes the execution plan, 
+###Driver: The Driver is the main coordinating process of a Spark application. It creates and optimizes the execution plan, 
 converts the plan into stages and tasks, schedules tasks across executors, and monitors their execution.
 
 -> Driver creates the execution plan.
@@ -22,4 +23,31 @@ converts the plan into stages and tasks, schedules tasks across executors, and m
 -> Driver determines the execution order based on dependencies (DAG).
 -> Driver schedules the tasks and assigns them to executors.
 
-##
+##4. Partitions
+   Partitioning: Partitioning is the process of dividing a large dataset into smaller logical chunks called partitions, 
+   allowing Spark to process data in parallel across multiple executors.
+
+Important:
+More partitions do not always mean better performance. Too many small partitions can create scheduling overhead.
+
+
+##5. Parallel Processing
+    Parallel processing means processing multiple partitions simultaneously.
+
+###For example:
+    - Executor 1 processes Partition 1.
+    - Executor 2 processes Partition 2.
+    - Executor 3 processes Partition 3.
+      All three can process data at the same time.
+      This reduces processing time compared with processing all partitions sequentially.
+##Difference:
+- Distributed computing: Data and processing are spread across multiple machines.
+- Parallel processing: Multiple tasks execute simultaneously.
+
+##6. Transformations
+     -Transformations are operations used to create a new DataFrame
+     Important point: Transformations are lazily evaluated. They do not execute immediately.
+
+### Actions trigger the execution of transformations.
+
+
