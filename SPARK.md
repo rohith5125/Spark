@@ -94,10 +94,37 @@ ex:-
 - Acyclic: There are no circular dependencies in the graph.
 - Graph: It represents relationships between operations.
 Interview definition:
+     DAG is a directed acyclic graph that represents the sequence and dependencies of operations in a 
+     Spark application. Spark uses it to organize and optimize execution.
+  
+#### Exactly! Both statements are correct. ✅
+- Execution Plan: Describes how Spark plans to execute a query, including the operations and execution strategies.
+- DAG: Represents which operations depend on other operations and the dependencies between them
 
-DAG is a directed acyclic graph that represents the sequence and dependencies of operations in a 
-Spark application. Spark uses it to organize and optimize execution.
+## Execution Plan :
+An Execution Plan describes how Spark plans to execute a SQL query. It shows the sequence of operations Spark performs to process the data. It helps developers identify potential performance bottlenecks, such as expensive joins, unnecessary shuffling, and inefficient data scans. We use explain(True) in PySpark to view the execution plan."
+Example
+Suppose your Spark application performs these operations:
+Read data – 2 seconds,Filter data – 3 seconds,Join two tables – 40 seconds,Aggregation – 5 seconds.
+The Join operation takes 40 seconds, whereas the other operations take much less time.
 
-## - Cores: CPU cores determine how many tasks an Executor can execute concurrently.
-## - Memory: Memory determines how much data an Executor can hold temporarily while processing.
-One important point: More cores don't automatically make Spark faster. Memory, partition sizes, data skew, and other factors also matter.
+Here, the Join could be a performance bottleneck.
+Common bottlenecks in Spark
+## Bottleneck	             Meaning
+Data Skew	Some                   partitions have significantly more data than others.
+Excessive Shuffling	             Large amounts of data move between executors.
+Expensive Joins	             Joining large datasets requires substantial processing.
+Memory Issues	             Insufficient memory causes spilling to disk or failures.
+Too Many Small Partition         Too many tiny tasks create scheduling overhead.
+
+## Logical Plan
+Logical Plan represents the transformations that need to be performed on the data, without specifying how those transformations will be physically executed."
+
+#### Parsed Logical Plan	--> Spark parses your query and creates an initial logical representation.
+#### Analyzed Logical Plan	--> Spark resolves table names, column names, functions and data types.
+#### Optimized Logical Plan	--> Catalyst optimizer applies logical optimizations to improve the plan.
+
+
+
+
+
