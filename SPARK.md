@@ -6,19 +6,18 @@ Spark  is an open source distributed data processing engine used to process larg
 
 "Apache Spark is an open-source, distributed data processing engine that uses distributed computing techniques to process large volumes of data across multiple computers.
 
-### Driver: 
-          Acts as the brain of the Spark application. It creates the Spark execution plan, coordinates executors, schedules tasks,
-          and monitors their execution.
+### Features
 
-### Cluster Manager: 
-         Decides which application gets resources, how much CPU and memory it gets, and where executors can be launched.
+**In-memory computation** means processing data using RAM (Random Access Memory) instead of repeatedly reading and writing intermediate data to disk.
+**Lazy Evolution** means Spark does not execute transformations immediately. It waits until an action is called to execute the operations.
+**Fault Tolerance** ability of Apache Spark to recover from failures and continue processing data without losing the entire job's progress unnecessarily.
+**Partitioning**  Partitioning is the process of dividing a large dataset into smaller logical parts called partitions so that Spark can process them in parallel across multiple executors.
 
-### Worker Node: 
-        Has the actual CPU and memory resources.
 
-### Executor: 
-      Runs on a Worker Node, uses the allocated CPU and memory, and executes tasks assigned by the Driver.
-
+- **Driver** → Coordinates execution, creates stages and tasks, schedules tasks on executors, and monitors execution.
+- **Cluster Manager** → Manages cluster resources such as CPU and memory and helps launch executors.
+- **Worker Node** → Machine in the cluster that provides CPU and memory resources and hosts executor processes.
+- **Executors** → Execute tasks assigned by the Driver, process data, and send results/status information back to the Driver.
 
 ### Driver: 
       The Driver is the main coordinating process of a Spark application. It creates and optimizes the execution plan, 
@@ -28,6 +27,10 @@ Spark  is an open source distributed data processing engine used to process larg
  Driver optimizes the execution plan (through Spark SQL's Catalyst Optimizer, when applicable).
  Driver determines the execution order based on dependencies (DAG).
  Driver schedules the tasks and assigns them to executors.
+
+ **The Driver uses Spark's** scheduling components:
+- DAG Scheduler → Divides a job into stages based on dependencies and shuffle boundaries.
+- Task Scheduler → Schedules individual tasks on available executor slots.
 
 ## 4. Partitions
    Partitioning: Partitioning is the process of dividing a large dataset into smaller logical chunks called partitions, 
@@ -90,6 +93,12 @@ ex:-
  df1 = df.filter(col('Salary') > 50000)
  df2 = df1.select('Name', 'Salary')
  df2.show()
+
+  **Divides** the job into stages and tasks
+
+The Driver uses Spark's scheduling components:
+- DAG Scheduler → Divides a job into stages based on dependencies and shuffle boundaries.
+- Task Scheduler → Schedules individual tasks on available executor slots.
 
 ## Why is it called Directed Acyclic Graph?
 - Directed: Operations follow a specific direction.
