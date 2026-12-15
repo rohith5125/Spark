@@ -1,8 +1,10 @@
 ## What is Spark 
-Spark  is an open source distributed data processing engine used to process large amounts of data quickly 
+Spark  is an open source distributed data processing engine used to process large amounts of data quickly . It supports parallel processing, in-memory computing, fault tolerance and lazy evaluation.
 
 - Distributed Computing is the concept of distributing processing across multiple computers.
 - Apache Spark is a framework/engine that enables distributed data processing.
+
+"Apache Spark is an open-source, distributed data processing engine that uses distributed computing techniques to process large volumes of data across multiple computers.
 
 ### Driver: 
           Acts as the brain of the Spark application. It creates the Spark execution plan, coordinates executors, schedules tasks,
@@ -82,8 +84,8 @@ Lazy Evaluation means Spark does not execute transformations immediately. It wai
 
 
 ## 8. DAG (Directed Acyclic Graph)
-   DAG stands for Directed Acyclic Graph,It represents the sequence of operations that Spark needs to execute.
-
+"DAG in Spark is a Directed Acyclic Graph that represents the operations in a job and the dependencies between them. It helps Spark
+determine the execution flow and divide the job into stages."
 ex:-
  df1 = df.filter(col('Salary') > 50000)
  df2 = df1.select('Name', 'Salary')
@@ -101,6 +103,12 @@ Interview definition:
 - Execution Plan: Describes how Spark plans to execute a query, including the operations and execution strategies.
 - DAG: Represents which operations depend on other operations and the dependencies between them
 
+### What is an Explain Plan?
+Definition: An Explain Plan is a representation of how Spark intends to execute a query. It shows the execution steps Spark plans to perform, including logical operations, physical operations, and optimizations.
+
+In simple words:
+Before Spark executes your query, it prepares a plan explaining how it is going to process your data.
+
 ## Execution Plan :
 An Execution Plan describes how Spark plans to execute a SQL query. It shows the sequence of operations Spark performs to process the data. It helps developers identify potential performance bottlenecks, such as expensive joins, unnecessary shuffling, and inefficient data scans. We use explain(True) in PySpark to view the execution plan."
 Example
@@ -110,11 +118,11 @@ The Join operation takes 40 seconds, whereas the other operations take much less
 
 Here, the Join could be a performance bottleneck.
 Common bottlenecks in Spark
-## Bottleneck	             Meaning
-Data Skew	Some                   partitions have significantly more data than others.
-Excessive Shuffling	             Large amounts of data move between executors.
-Expensive Joins	             Joining large datasets requires substantial processing.
-Memory Issues	             Insufficient memory causes spilling to disk or failures.
+## Bottleneck	             
+Data Skew	Some         -->       partitions have significantly more data than others.
+Excessive Shuffling	   -->       Large amounts of data move between executors.
+Expensive Joins	   -->       Joining large datasets requires substantial processing.
+Memory Issues	   -->       Insufficient memory causes spilling to disk or failures.
 Too Many Small Partition         Too many tiny tasks create scheduling overhead.
 
 ## Logical Plan
@@ -123,6 +131,13 @@ Logical Plan represents the transformations that need to be performed on the dat
 #### Parsed Logical Plan	--> Spark parses your query and creates an initial logical representation.
 #### Analyzed Logical Plan	--> Spark resolves table names, column names, functions and data types.
 #### Optimized Logical Plan	--> Catalyst optimizer applies logical optimizations to improve the plan.
+
+### 1. What is a Physical Plan?
+A Physical Plan describes how Spark intends to physically execute the transformations specified in the Logical Plan.
+
+In simple words:
+- Logical Plan → What operations need to be performed
+- Physical Plan → How will Spark execute those operations
 
 
 
