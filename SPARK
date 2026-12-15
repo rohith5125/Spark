@@ -49,5 +49,52 @@ More partitions do not always mean better performance. Too many small partitions
      Important point: Transformations are lazily evaluated. They do not execute immediately.
 
 ### Actions trigger the execution of transformations.
+    Transformations define the operations to be performed, whereas actions trigger their execution.
+
+       Transformations	    Actions
+
+       filter()	              show()
+       select()	              count()
+       withColumn()	              collect()
+       groupBy()	              take()
+       join()	              write()
 
 
+## 7.Lazy Evolution
+Lazy Evaluation means Spark does not execute transformations immediately. It waits until an action is called to execute the operations.
+   ### example
+        Even though we wrote three operations:
+        1. filter()
+        2. select()
+        3. groupBy()
+           Spark does not execute them immediately.
+           It simply creates a plan of operations that need to be performed.
+           when we call the action then the spark will execute the action
+
+        ##Why does Spark use Lazy Evaluation?
+          1. Optimization: Spark can optimize multiple transformations together before execution.
+          2. Performance: It avoids unnecessary execution of operations.
+          3. Execution planning: Spark creates an optimized execution plan using its Catalyst Optimizer
+
+
+##8. DAG (Directed Acyclic Graph)
+   DAG stands for Directed Acyclic Graph,It represents the sequence of operations that Spark needs to execute.
+
+ex:-
+ df1 = df.filter(col('Salary') > 50000)
+ df2 = df1.select('Name', 'Salary')
+ df2.show()
+
+Why is it called Directed Acyclic Graph?
+- Directed: Operations follow a specific direction.
+- Acyclic: There are no circular dependencies in the graph.
+- Graph: It represents relationships between operations.
+Interview definition:
+
+DAG is a directed acyclic graph that represents the sequence and dependencies of operations in a 
+Spark application. Spark uses it to organize and optimize execution.
+
+##- Cores: CPU cores determine how many tasks an Executor can execute concurrently.
+##- Memory: Memory determines how much data an Executor can hold temporarily while processing.
+
+One important point: More cores don't automatically make Spark faster. Memory, partition sizes, data skew, and other factors also matter.
