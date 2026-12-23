@@ -10,3 +10,67 @@ Liquid Clustering is a data layout optimization technique in Delta Lake that org
 ## Medallion Architecture
 
 "Medallion Architecture is a multi-layer data architecture used in Databricks to improve data quality progressively. The Bronze layer stores raw data,the Silver layer performs cleaning and validation, and the Gold layer contains business-ready aggregated data used for reporting and analytics."
+
+## What is Databricks Compute?
+Definition: Databricks Compute provides the processing resources (CPU and memory) required to execute workloads such as Spark jobs, notebooks, SQL queries, and data transformations.
+In simple words, compute is the processing power that executes our code.
+
+**All-purpose compute**	 ==    Interactive development and notebook execution,
+**Jobs compute**	       ==    Running scheduled or automated jobs,
+**SQL warehouse**        ==    Executing SQL queries and BI workloads,
+**Serverless compute**	 ==    Databricks manages the underlying infrastructure for supported workloads
+
+**A Databricks Notebook** is an interactive development environment where data engineers and data scientists can write and execute code, perform data transformations, analyze data, and visualize results.
+A notebook is divided into smaller sections called cells.
+Each cell can contain code or text.
+
+## What are Databricks Utilities?
+Databricks Utilities (dbutils) are built-in utilities that help us perform common operations inside Databricks notebooks.
+
+**dbutils.fs – File System**
+
+Used to perform file-system operations such as listing, copying, moving, and deleting files.
+
+### List files in a location
+dbutils.fs.ls("/Volumes/delta_practice/delta_schema/emp_vol/")
+### Copy a file
+dbutils.fs.cp("source_path", "destination_path")
+### Remove a file
+dbutils.fs.rm("file_path")
+### Create a directory
+dbutils.fs.mkdirs("directory_path")
+
+## dbutils.secrets – Secrets Management
+Used to securely access sensitive information such as passwords, API keys, and connection strings.
+We should not hardcode passwords directly in notebooks.
+
+password = dbutils.secrets.get(
+    scope="my_scope",
+    key="db_password"
+)
+
+## Widgets
+Widgets are used to create input parameters in Databricks notebooks.
+They help us run the same notebook with different input values without changing the code
+from pyspark.sql.functions import *
+
+dbutils.widgets.dropdown(
+    "Department",
+    "IT",
+    ["HR", "IT", "SALES"]
+)
+
+department = dbutils.widgets.get("Department")
+print(department)
+filtered = df.filter(col("Department") == department)
+display(filtered)
+
+## dbutils.notebook – Notebook execution
+Used to execute another notebook from the current notebook and pass parameters or receive results.
+
+dbutils.notebook.run(
+    "/Workspace/Users/user/child_notebook",
+    60,
+    {"department": "IT"}
+)
+
