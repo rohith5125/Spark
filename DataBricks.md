@@ -77,3 +77,8 @@ dbutils.notebook.run(
     {"department": "IT"}
 )
 
+## Unity Catalog
+
+Unity Catalog is Databricks' centralized governance solution used to manage, secure, organize, and monitor data and AI assets. It provides features such as centralized access control, data lineage, auditing, data discovery, and data sharing.
+It organizes data using a three-level namespace: Catalog, Schema, and Table.
+A Catalog is an object inside Unity Catalog that organizes schemas, while Unity Catalog is the overall governance framework that manages the data assets and their permissions.
