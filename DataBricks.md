@@ -52,6 +52,9 @@ password = dbutils.secrets.get(
 ## Widgets
 Widgets are used to create input parameters in Databricks notebooks.
 They help us run the same notebook with different input values without changing the code
+dbutils.widgets.get()	        --Retrieves the widget value.
+dbutils.widgets.remove()	    --Removes a particular widget.
+dbutils.widgets.removeAll()     --Removes all widgets
 from pyspark.sql.functions import *
 
 dbutils.widgets.dropdown(
