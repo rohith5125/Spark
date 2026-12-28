@@ -122,14 +122,14 @@ We create a Job called:hospital_daily_pipeline
 
 **TaskCompute**
 
-A Task Cluster refers to the compute resources used to execute a task in a Databricks Job.
+the compute resources used to execute a task in a Databricks Job.
 A notebook contains code, but that code needs compute resources to execute.
 For example, our Bronze notebook contains PySpark code to read raw patient data. Databricks needs compute resources to execute that code.
 Those compute resources are provided by the cluster or compute assigned to the task.
 
 A job cluster is created for a job run and is terminated when the run finishes. Multiple tasks can use the same job cluster when configured to do so.
 
-**Shared Job Cluster**
+**Shared Job compute**
          JOB
      ┌────────────┐
      :             :
@@ -146,7 +146,7 @@ A job cluster is created for a job run and is terminated when the run finishes. 
      └───────────────┘
 
 
-**Separate Job Cluster**
+**Separate Job compute**
           JOB
             :
        ┌────┴─────┐
