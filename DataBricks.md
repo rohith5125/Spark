@@ -85,6 +85,39 @@ A Catalog is an object inside Unity Catalog that organizes schemas, while Unity 
 
 access control,auditing,lineage,quality monitoring- means data correctness and the reliability
 
+**AzureAccessConnector** acts as a bridge between Databricks and Azure Storage using a Managed Identity.
+
+**StorageCredential** is a Unity Catalog object that stores the authentication mechanism required to access external cloud storage.
+In simple words, it tells Databricks which identity it should use to authenticate with Azure Storage.
+
+**External Location** is a Unity Catalog object that combines a cloud storage path with a Storage Credential.
+In simple words, it tells Databricks:
+1. Which storage location should be accessed?
+2. Which identity should be used to access that location?
+
+       Azure Databricks
+              |
+              v
+        Unity Catalog
+              |
+              v
+       Storage Credential
+              |
+              v
+      Azure Access Connector
+              |
+         Managed Identity
+              |
+              v
+       External Location
+              |
+              v
+       ADLS Gen2 Storage
+              |
+       ----------------
+       |       |      |
+     Bronze  Silver  Gold
+
 
 ## DataBricks WorkFlow
 Databricks Workflows is an orchestration feature used to automate and manage data engineering pipelines. It allows us to execute multiple tasks such as notebooks, Python scripts, and SQL queries in a predefined order, configure dependencies, schedule executions, handle failures, and monitor job runs.
@@ -160,9 +193,65 @@ A job cluster is created for a job run and is terminated when the run finishes. 
    └────────┘  └────────┘
 A job cluster is created for a job run and is terminated when the run finishes. Multiple tasks can use the same job cluster when configured to do so.
 
-### Trigger
-A trigger tells Databricks when to start executing a Job.
+### Trigger Jobs
+In Databricks, Trigger Jobs means automatically starting a Databricks Job when a particular condition or scheduled time is reached.\
+**File Arrival Trigger**
+File Arrival Trigger means automatically starting a Databricks Job when new files arrive in a specified cloud storage location.
 
+**Schedule Time/Cron**
+Schedule Trigger means automatically executing a Databricks Job at a predefined time or recurring interval.
+
+
+**File Arrival Trigger**	                     
+Triggered by new file arrivals	
+Depends on file availability	
+Useful for event-driven ingestion	
+Example: New patient file arrives	
+
+**Schedule Trigger**
+Triggered by predefined time
+Depends on configured schedule
+Useful for periodic processing
+Example: Process data every night at 10 PM
+
+**Notifications** means sending alerts to users when a particular event occurs in a Databricks Job.
+We can configure notifications to inform us about job success, failure, or other execution conditions.
+
+       Hospital ETL Job
+              |
+       --------------
+       |      |     |
+     Bronze Silver Gold
+              |
+              v
+        Job Execution
+              |
+       --------------
+       |            |
+     Success      Failure
+       |            |
+       v            v
+   Notification  Notification
+       |            |
+       v            v
+    Email       Email / Alert
+    
+
+- If the Bronze task fails, send an email.
+- If the entire job succeeds, send a success notification.
+- If the job exceeds an expected execution duration, monitor and alert.
+
+**Threshold** is a predefined limit. When a monitored value crosses that limit, an alert can be generated.
+For example, suppose your Hospital ETL job normally takes 10 minutes.
+You configure an expected duration threshold of 20 minutes.
+
+- Trigger → When should the job start?
+- Notification → What should we be informed about?
+- Threshold → What limit should we monitor?
+  
+**Parameters** in Databricks Jobs allow us to pass dynamic input values to notebooks or tasks during job execution. They help make notebooks reusable and configurable, avoiding hardcoded values and reducing code duplication.
+
+*Widgets* are used to create input fields in a notebook, and parameters are values passed to those inputs when executing the notebook.
      
 
 
