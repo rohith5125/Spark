@@ -83,6 +83,8 @@ Unity Catalog is Databricks' centralized governance solution used to manage, sec
 It organizes data using a three-level namespace: Catalog, Schema, and Table.
 A Catalog is an object inside Unity Catalog that organizes schemas, while Unity Catalog is the overall governance framework that manages the data assets and their permissions.
 
+access control,auditing,lineage,quality monitoring- means data correctness and the reliability
+
 
 ## DataBricks WorkFlow
 Databricks Workflows is an orchestration feature used to automate and manage data engineering pipelines. It allows us to execute multiple tasks such as notebooks, Python scripts, and SQL queries in a predefined order, configure dependencies, schedule executions, handle failures, and monitor job runs.
