@@ -82,3 +82,85 @@ dbutils.notebook.run(
 Unity Catalog is Databricks' centralized governance solution used to manage, secure, organize, and monitor data and AI assets. It provides features such as centralized access control, data lineage, auditing, data discovery, and data sharing.
 It organizes data using a three-level namespace: Catalog, Schema, and Table.
 A Catalog is an object inside Unity Catalog that organizes schemas, while Unity Catalog is the overall governance framework that manages the data assets and their permissions.
+
+
+## DataBricks WorkFlow
+Databricks Workflows is an orchestration feature used to automate and manage data engineering pipelines. It allows us to execute multiple tasks such as notebooks, Python scripts, and SQL queries in a predefined order, configure dependencies, schedule executions, handle failures, and monitor job runs.
+
+A **Job** in Databricks is a configuration that defines and manages the execution of one or more tasks.
+
+For example, we want to execute our Hospital data pipeline automatically every day.
+We create a Job called:hospital_daily_pipeline
+
+          ┌──────────────────────────────┐
+          │             JOB              │
+          │   hospital_daily_pipeline   │
+          └──────────────┬───────────────┘
+          ┌──────────────▼───────────────┐
+          │          TASK 1             │
+          │           BRONZE            │
+          │     Ingest Raw Data         │
+          └──────────────┬───────────────┘                  
+          ┌──────────────▼───────────────┐
+          │          TASK 2             │
+          │           SILVER            │
+          │    Clean & Transform Data   │
+          └──────────────┬───────────────┘
+          ┌──────────────▼───────────────┐
+          │          TASK 3             │
+          │            GOLD             │
+          │      Generate Reports      │
+          └──────────────┬───────────────┘
+          ┌──────────────▼───────────────┐
+          │           JOB RUN           │
+          │   Execution & Monitoring    │
+          └─────────────────────────────┘
+-- Job → Complete pipeline.
+- Tasks → Individual notebooks or activities.
+
+**TaskCompute**
+
+A Task Cluster refers to the compute resources used to execute a task in a Databricks Job.
+A notebook contains code, but that code needs compute resources to execute.
+For example, our Bronze notebook contains PySpark code to read raw patient data. Databricks needs compute resources to execute that code.
+Those compute resources are provided by the cluster or compute assigned to the task.
+
+A job cluster is created for a job run and is terminated when the run finishes. Multiple tasks can use the same job cluster when configured to do so.
+
+**Shared Job Cluster**
+         JOB
+     ┌────────────┐
+     :             :
+  BRONZE          SILVER
+   TASK            TASK
+     :             :
+     └────────────┘
+            ▼
+     ┌──────────────┐
+     │  JOB CLUSTER  │
+     │               │
+     │ Driver        │
+     │ Executors     │
+     └───────────────┘
+
+
+**Separate Job Cluster**
+          JOB
+            :
+       ┌────┴─────┐
+       :          :
+    BRONZE      SILVER
+     TASK        TASK
+       :          :
+       ▼          ▼
+   ┌────────┐  ┌────────┐
+   │Cluster 1│  │Cluster 2│
+   └────────┘  └────────┘
+A job cluster is created for a job run and is terminated when the run finishes. Multiple tasks can use the same job cluster when configured to do so.
+
+### Trigger
+A trigger tells Databricks when to start executing a Job.
+
+     
+
+
